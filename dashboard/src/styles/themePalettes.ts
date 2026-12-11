@@ -28,6 +28,13 @@ export const CURATED_PALETTES: ThemePalette[] = [...VALID_PALETTES];
 export const DEFAULT_PALETTE: ThemePalette = "rose";
 export const DEFAULT_CUSTOM_COLOR = "#4B74FA";
 
+/**
+ * Deployment-wide brand palette lock. When set, every account renders this
+ * palette and the account palette picker is hidden. Set to null to let users
+ * pick their own palette again.
+ */
+export const LOCKED_PALETTE: ThemePalette | null = "tech";
+
 /** True when the value is one of the curated palette keys (not "custom"/hex). */
 export function isCuratedPalette(value: string): value is ThemePalette {
   return (VALID_PALETTES as string[]).includes(value);

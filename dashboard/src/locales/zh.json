@@ -1,6 +1,6 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "genesis-harness"
   },
   "layout": {
     "collapsePanel": "收起面板",
@@ -800,7 +800,7 @@
   },
   "setupWizard": {
     "title": "设置向导",
-    "subtitle": "欢迎使用 Octop",
+    "subtitle": "欢迎来到 Genesis Harness",
     "stepPassword": "设置密码",
     "stepMigrate": "迁移 OpenClaw",
     "stepScene": "应用场景",
@@ -5197,7 +5197,7 @@
     "progress": "第 {{current}} 步，共 {{total}} 步",
     "keyboardHint": "← → 切换，Esc 退出",
     "intro": {
-      "title": "欢迎使用 Octop",
+      "title": "欢迎来到 Genesis Harness",
       "body": "跟着导览打开下面这些页面。随时可以退出，之后从左下角头像菜单的「新手引导」再看一遍。",
       "duration": "共 {{count}} 步，约 1 分钟"
     },
@@ -7354,7 +7354,10 @@
   },
   "login": {
     "title": "登录",
-    "subtitle": "懂你、帮你、陪你成长的智能伙伴",
+    "subtitle": "以智能，重塑医学生产力",
+    "pointAgents": "多专家协同：按场景切换不同的专业智能体",
+    "pointMemory": "记忆与知识：上下文持续沉淀，越用越懂你",
+    "pointChannels": "多端可达：网页、桌面与 IM 渠道随时接入",
     "username": "用户名或邮箱",
     "password": "密码",
     "remember": "记住登录状态",

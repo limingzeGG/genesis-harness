@@ -347,20 +347,22 @@
   box-sizing: border-box;
 }
 
-/* logo_mark.svg's circle sits left of the view box. Nudge it onto the
+/* The mark's artwork sits slightly left of the view box. Nudge it onto the
    traffic-light center line; the expanded wordmark stays put. */
 .brandMarkCollapsed {
   transform: translateX(2px);
 }
 
-/* Version badges shrink before the wordmark does. */
-.brandMeta {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
+/* Product name next to the logo in the expanded rail. */
+.brandName {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fn-text-primary);
+  white-space: nowrap;
   overflow: hidden;
-  flex: 1 1 auto;
+  text-overflow: ellipsis;
+  flex: 0 0 auto;
 }
 
 /* Logo, version, then the fold control against the rail's right edge. */

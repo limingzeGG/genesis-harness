@@ -1,6 +1,6 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "genesis-harness"
   },
   "layout": {
     "collapsePanel": "Collapse panel",
@@ -800,7 +800,7 @@
   },
   "setupWizard": {
     "title": "Setup Wizard",
-    "subtitle": "Welcome to Octop",
+    "subtitle": "Welcome to Genesis Harness",
     "stepPassword": "Set Password",
     "stepMigrate": "Migrate OpenClaw",
     "stepScene": "Scene",
@@ -5197,7 +5197,7 @@
     "progress": "Step {{current}} of {{total}}",
     "keyboardHint": "← → to move, Esc to exit",
     "intro": {
-      "title": "Welcome to Octop",
+      "title": "Welcome to Genesis Harness",
       "body": "Follow the tour through the pages below. Leave any time, and replay it later from Getting started in your account menu.",
       "duration": "{{count}} steps, about a minute"
     },
@@ -7354,7 +7354,10 @@
   },
   "login": {
     "title": "Sign in",
-    "subtitle": "An intelligent partner that understands you, helps you, and grows with you",
+    "subtitle": "Intelligence that redefines medical productivity",
+    "pointAgents": "Multi-agent: switch between purpose-built experts",
+    "pointMemory": "Memory & knowledge: context that compounds over time",
+    "pointChannels": "Anywhere: web, desktop and IM channels",
     "username": "Username or email",
     "password": "Password",
     "remember": "Remember me",

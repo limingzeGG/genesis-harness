@@ -1,0 +1,161 @@
+/* Login screen: a golden-split two-column layout.
+   Left 61.8% = brand panel (blue), right 38.2% = the sign-in form. */
+
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+}
+
+.brand {
+  flex: 0 0 61.8%;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 36px;
+  padding: 46px 44px 40px;
+  color: #ffffff;
+  background: linear-gradient(155deg, #4b74fa 0%, #3a63e8 48%, #2446b8 100%);
+}
+
+.brand::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -150px;
+  top: -130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.brand::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  left: -130px;
+  bottom: -120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wordmark {
+  position: absolute;
+  top: 50%;
+  left: 44px;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.points {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+
+  svg {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.form {
+  flex: 1 1 38.2%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: #ffffff;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #e6eaf5;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(27, 42, 91, 0.1);
+}
+
+.cardMark {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 26px 24px;
+  }
+
+  .points {
+    display: none;
+  }
+
+  .wordmark {
+    position: static;
+    transform: none;
+    font-size: 30px;
+  }
+
+  .form {
+    flex: 1 1 auto;
+    padding: 32px 20px 44px;
+  }
+
+  .card {
+    max-width: 420px;
+    padding: 28px 20px;
+    border: none;
+    box-shadow: none;
+  }
+}

@@ -8,6 +8,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { useLocation } from "react-router-dom";
 import {
   defaultAppearance,
   loadAppearanceOnBoot,
@@ -17,6 +18,7 @@ import {
 } from "../styles/appearanceStorage";
 import {
   DEFAULT_PALETTE,
+  LOCKED_PALETTE,
   customPaletteCssVars,
   normalizeHexColor,
   type ThemePalette,
@@ -53,7 +55,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue>({
   mode: "light",
-  preference: "system",
+  preference: "light",
   setPreference: () => {},
   palette: DEFAULT_PALETTE,
   setPalette: () => {},
@@ -78,19 +80,23 @@ export function isDarkMode(mode: ThemeMode): boolean {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  // The sign-in screen is a bright brand-blue surface by design: it never
+  // follows the account's dark appearance.
+  const isLoginRoute = pathname.startsWith("/login");
   const [preference, setPreferenceState] = useState<ThemePreference>(() => {
     const stored = loadAppearanceOnBoot();
     document.documentElement.setAttribute("data-palette", stored.palette);
     document.documentElement.setAttribute(
       "data-theme",
-      resolveMode(stored.preference),
+      isLoginRoute ? "light" : resolveMode(stored.preference),
     );
     return stored.preference;
   });
 
   const [palette, setPaletteState] = useState<ThemePalette>(() => {
     // loadAppearanceOnBoot is idempotent for the migrated JSON shape.
-    return loadAppearanceOnBoot().palette;
+    return LOCKED_PALETTE ?? loadAppearanceOnBoot().palette;
   });
 
   const [customColor, setCustomColorState] = useState<string>(
@@ -98,6 +104,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   const [mode, setMode] = useState<ThemeMode>(() => resolveMode(preference));
+  const effectiveMode: ThemeMode = isLoginRoute ? "light" : mode;
   const userIdRef = useRef<number | null>(null);
 
   const bindUser = useCallback((userId: number | null) => {
@@ -108,7 +115,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (previous != null) {
         const defaults = defaultAppearance();
         setPreferenceState(defaults.preference);
-        setPaletteState(defaults.palette);
+        setPaletteState(LOCKED_PALETTE ?? defaults.palette);
         setCustomColorState(defaults.customColor ?? "");
         writeStoredAppearance(defaults, null);
       }
@@ -116,7 +123,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
     const stored = readStoredAppearance(userId);
     setPreferenceState(stored.preference);
-    setPaletteState(stored.palette);
+    setPaletteState(LOCKED_PALETTE ?? stored.palette);
     setCustomColorState(stored.customColor ?? "");
   }, []);
 
@@ -162,33 +169,35 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (normalized) {
       el.textContent = `${customPaletteCssVars(
         normalized,
-        mode === "dark",
-      )}\n${customPaletteCssVars(normalized, mode !== "dark")}`;
+        effectiveMode === "dark",
+      )}\n${customPaletteCssVars(normalized, effectiveMode !== "dark")}`;
     }
-  }, [palette, customColor, mode]);
+  }, [palette, customColor, effectiveMode]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", mode);
+    document.documentElement.setAttribute("data-theme", effectiveMode);
 
     // Keep the PWA theme-color meta tag in sync with the resolved mode so
     // the browser chrome (address bar, status bar, PWA title bar) matches.
-    const themeColor = mode === "dark" ? "#1a1c28" : "#ffffff";
+    const themeColor = effectiveMode === "dark" ? "#1a1c28" : "#ffffff";
     document
       .querySelectorAll<HTMLMetaElement>("meta[name='theme-color']")
       .forEach((el) => {
         el.content = themeColor;
       });
-  }, [mode]);
+  }, [effectiveMode]);
 
   const setPreference = useCallback((p: ThemePreference) => {
     setPreferenceState(p);
   }, []);
 
   const setPalette = useCallback((p: ThemePalette) => {
+    if (LOCKED_PALETTE) return;
     setPaletteState(p);
   }, []);
 
   const setCustomColor = useCallback((hex: string) => {
+    if (LOCKED_PALETTE) return;
     const normalized = normalizeHexColor(hex);
     if (normalized) {
       setCustomColorState(normalized);
@@ -214,11 +223,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       customColor,
       setCustomColor,
       toggle,
-      isDark: isDarkMode(mode),
+      isDark: isDarkMode(effectiveMode),
       bindUser,
     }),
     [
       mode,
+      effectiveMode,
       preference,
       setPreference,
       palette,

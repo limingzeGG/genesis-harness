@@ -26,10 +26,10 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="apple-mobile-web-app-title" content="Octop" />
+    <meta name="apple-mobile-web-app-title" content="genesis-harness" />
     <!-- Web App Manifest -->
     <link rel="manifest" href="%BASE_URL%manifest.json" />
-    <title>Octop</title>
+    <title>genesis-harness</title>
     <!--
       Resolve dashboard theme before first paint. Must stay a classic script:
       the splash CSS keys off html[data-theme], not prefers-color-scheme,
@@ -59,10 +59,10 @@
         function readStoredPref() {
           var raw = localStorage.getItem(KEY);
           if (isPref(raw)) return raw;
-          if (!raw) return "system";
+          if (!raw) return "light";
           var parsed = JSON.parse(raw);
           if (parsed && isPref(parsed.preference)) return parsed.preference;
-          return "system";
+          return "light";
         }
         function shellPref() {
           var query = new URLSearchParams(window.location.search).get(
@@ -98,14 +98,18 @@
         }
         try {
           var fromShell = shellPref();
-          var pref = fromShell || "system";
+          var pref = fromShell || "light";
           if (fromShell) rememberShellPref(fromShell);
           else pref = readStoredPref();
           if (pref === "dark" || (pref === "system" && systemDark())) {
             mode = "dark";
           }
         } catch (e) {
-          if (systemDark()) mode = "dark";
+          mode = "light";
+        }
+        // The sign-in screen is always the light brand surface.
+        if (window.location.pathname.endsWith("/login")) {
+          mode = "light";
         }
         document.documentElement.setAttribute("data-theme", mode);
         var themeColor = mode === "dark" ? "#1a1c28" : "#ffffff";

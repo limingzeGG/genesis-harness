@@ -3,7 +3,6 @@ import { Menu as MenuIcon } from "lucide-react";
 import PwaInstallPrompt from "../components/PwaInstallPrompt";
 import AppVersionBadge from "../components/AppVersionBadge";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
-import { useTheme } from "../context/ThemeContext";
 import { typeSize } from "../utils/mobileTypeScale";
 import { publicUrl } from "../utils/publicUrl";
 
@@ -21,10 +20,7 @@ interface HeaderProps {
  * Desktop GitHub / theme controls moved into the account popover.
  */
 export default function Header({ onToggle, isMobile }: HeaderProps) {
-  const { isDark } = useTheme();
-  const mobileLogoSrc = isDark
-    ? publicUrl("logo_horizontal_white.png")
-    : publicUrl("logo_horizontal_dark.png");
+  const mobileLogoSrc = publicUrl("genesis-harness-logo.png");
 
   if (!isMobile) return null;
 
@@ -80,11 +76,11 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
         )}
         <img
           src={mobileLogoSrc}
-          alt="octop"
+          alt="genesis-harness"
           style={{
             height: 36,
             width: "auto",
-            maxWidth: 160,
+            maxWidth: 40,
             objectFit: "contain",
             flexShrink: 0,
             display: "block",

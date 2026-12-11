@@ -49,6 +49,7 @@ import { useUserRole } from "../hooks/useUserRole";
 import { useIsMobile } from "../hooks/useIsMobile";
 import AppVersionBadge from "./AppVersionBadge";
 import ThemeSwitcher from "./ThemeSwitcher";
+import { LOCKED_PALETTE } from "../styles/themePalettes";
 
 const PaletteSwitcher = lazy(() => import("./PaletteSwitcher"));
 import type { OctopUser } from "../api/modules/auth";
@@ -624,23 +625,27 @@ export default function AvatarDropdown({
         />
       </section>
 
-      <Divider className={styles.settingsDivider} />
+      {!LOCKED_PALETTE && (
+        <>
+          <Divider className={styles.settingsDivider} />
 
-      <section className={styles.settingsSection}>
-        <div className={styles.settingsSectionHead}>
-          <h3 className={styles.settingsSectionTitle}>
-            {t("account.palette")}
-          </h3>
-          <p className={styles.settingsSectionDesc}>
-            {t("account.paletteHint")}
-          </p>
-        </div>
-        {settingsOpen ? (
-          <Suspense fallback={<div style={{ height: 42 }} aria-hidden />}>
-            <PaletteSwitcher />
-          </Suspense>
-        ) : null}
-      </section>
+          <section className={styles.settingsSection}>
+            <div className={styles.settingsSectionHead}>
+              <h3 className={styles.settingsSectionTitle}>
+                {t("account.palette")}
+              </h3>
+              <p className={styles.settingsSectionDesc}>
+                {t("account.paletteHint")}
+              </p>
+            </div>
+            {settingsOpen ? (
+              <Suspense fallback={<div style={{ height: 42 }} aria-hidden />}>
+                <PaletteSwitcher />
+              </Suspense>
+            ) : null}
+          </section>
+        </>
+      )}
 
       {ssoRows.length > 0 && (
         <>
