@@ -1,26 +1,18 @@
 <p align="center">
-  <img src="docs/assets/readme-banner-zh.png" alt="Octop Banner" width="600" />
+  <img src="docs/assets/readme-banner-zh.png" alt="Genesis Harness Banner" width="720" />
 </p>
 
 <p align="center">
-  <strong>支持多用户、多 Agent 的自托管 AI 助手 — 更聪明，更懂你。</strong>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/95504?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-95504" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/repositories/95504" alt="TencentCloud/Octop | Trendshift" width="250" height="55" />
-  </a>
+  <strong>以智能，重塑医学生产力 — 支持多用户、多 Agent 的自托管 AI 助手。</strong>
 </p>
 
 <p align="center">
   <a href="https://www.python.org/downloads/"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
-  <a href="https://github.com/TencentCloud/Octop/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
-  <a href="https://github.com/TencentCloud/Octop/releases"><img alt="Version" src="https://img.shields.io/badge/version-1.0.3b11-orange" /></a>
-  <a href="https://pypi.org/project/octop/"><img src="https://img.shields.io/pypi/v/octop" alt="PyPI" /></a>
+  <a href="https://github.com/limingzeGG/genesis-harness/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
+  <a href="https://github.com/limingzeGG/genesis-harness/releases"><img alt="Version" src="https://img.shields.io/badge/version-1.0.3b11-orange" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
-  <a href="https://github.com/TencentCloud/Octop"><img alt="GitHub stars" src="https://img.shields.io/github/stars/TencentCloud/Octop?style=social" /></a>
-  <a href="https://github.com/TencentCloud/Octop/fork"><img alt="GitHub forks" src="https://img.shields.io/github/forks/TencentCloud/Octop?style=social" /></a>
-  <a href="https://discord.gg/QnWdhJxq9h"><img alt="Discord" src="https://img.shields.io/badge/Discord-%E5%8A%A0%E5%85%A5-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://github.com/limingzeGG/genesis-harness"><img alt="GitHub stars" src="https://img.shields.io/github/stars/limingzeGG/genesis-harness?style=social" /></a>
+  <a href="https://github.com/limingzeGG/genesis-harness/fork"><img alt="GitHub forks" src="https://img.shields.io/github/forks/limingzeGG/genesis-harness?style=social" /></a>
 </p>
 
 <p align="center">
@@ -39,16 +31,18 @@
 
 ---
 
-**Octop** 是一个开源、自托管的 AI 助手。它不仅是工具，更是可并行运作的数字生命体。通过多 Agent 架构，它为团队、家庭和个人构建了既独立又协作的智能环境。并且这一切都运行在你的机器上——完全自托管的设计让隐私不再是妥协，而单进程启动的便捷性，则让强大的 Web 控制台、CLI 与 IM 集成触手可及。
+**Genesis Harness** 是一个开源、自托管的 AI 助手平台。它不仅是工具，更是可并行运作的数字生命体。通过多 Agent 架构，它为团队、家庭和个人构建了既独立又协作的智能环境。并且这一切都运行在你的机器上——完全自托管的设计让隐私不再是妥协，而单进程启动的便捷性，则让强大的 Web 控制台、CLI 与 IM 集成触手可及。
 
 借助飞书、钉钉、QQ、微信、企业微信或 HTTP/SSE/WebSocket API 与任意 Agent 对话；通过**专家库**一键创建专业角色，通过 **Connector**（OAuth + MCP）接入外部服务，通过 **ACP** 与 IDE / 终端 AI 工具双向协作。
+
+> Genesis Harness 是 [Octop](https://github.com/TencentCloud/Octop)（MIT）的品牌化扩展分支，保留其上游运行时栈——Octop Harness、Octop Gateway、Octop Memory、Octop Browser——并加入 Genesis Harness 的品牌、控制台与部署方案。
 
 ## ✨ 亮点
 
 | | 特性 | 说明 |
 |---|------|------|
 | 👥 | **多用户多 Agent 专家团** | 一人管理，全家共用；内置专家库与专家市场，按场景切换专业角色 |
-| 🤝 | **云端协作** | 将本机 Octop 连接到另一实例，可浏览对端专家并跨实例对话；对话记录保留在专家所在侧 |
+| 🤝 | **云端协作** | 将本机 Genesis Harness 连接到另一实例，可浏览对端专家并跨实例对话；对话记录保留在专家所在侧 |
 | 🎭 | **MBTI 人格** | 16 种人格模板与互动测试，为每个 Agent 赋予鲜明性格 |
 | 🎯 | **AgentTeams** *（Beta）* | 协调者调度多位专家协作完成多步骤任务；[详见](docs/expert-teams.md) |
 | 🔒 | **更安全** | JWT 多用户隔离、工具审批、Shell 命令防护与敏感信息脱敏，数据留在本地 |
@@ -66,12 +60,12 @@
 
 ## 📌 概述
 
-Octop 是面向家庭与小团队的自托管 AI 助手平台。单进程同时提供 Web 控制台、CLI、IM 通道（飞书、钉钉、QQ、微信、企业微信、Telegram、Discord、Slack、WhatsApp 等）与定时任务，共享 `~/.octop/` 下的控制面数据库（默认 SQLite；可选 PostgreSQL）。
+Genesis Harness 是面向家庭与小团队的自托管 AI 助手平台。单进程同时提供 Web 控制台、CLI、IM 通道（飞书、钉钉、QQ、微信、企业微信、Telegram、Discord、Slack、WhatsApp 等）与定时任务，共享 `~/.octop/` 下的控制面数据库（默认 SQLite；可选 PostgreSQL）。
 
-> Octop 的设计目标：让每一次对话、工作区与凭据都留在你自己的机器上，同时为每个用户配备一组可按场景切换的专业 Agent。
+> Genesis Harness 的设计目标：让每一次对话、工作区与凭据都留在你自己的机器上，同时为每个用户配备一组可按场景切换的专业 Agent。
 
 <details>
-<summary>🐾 你能用 Octop 做什么</summary>
+<summary>🐾 你能用 Genesis Harness 做什么</summary>
 
 - **个人助理** — 让专属 Agent 帮你写周报、整理资料、定日程，记忆随工作区长期保留。
 - **家庭共享** — 一个管理员账号，全家共用；按成员分配不同 Agent 与专家角色，也可共享专家与知识库。
@@ -98,14 +92,14 @@ Octop 是面向家庭与小团队的自托管 AI 助手平台。单进程同时�
 | **ACP** | agent-client-protocol |
 | **构建 / 质量** | hatchling · ruff · mypy · pytest |
 
-Octop 基于一系列 Octop Harness 工程实践构建——它将这些专注的运行时组合进同一个进程：
+Genesis Harness 基于一系列 Octop 运行时工程实践构建——它将这些专注的运行时组合进同一个进程：
 
 - **[Octop Harness](https://github.com/TencentCloud/octop-harness)** — Agent 运行时：模型路由、工具、技能与对话检查点。
 - **[Octop Gateway](https://github.com/TencentCloud/octop-gateway)** — 多平台 IM 通道桥接，将各类入站消息归一为统一的处理管线。
 - **[Octop Memory](https://github.com/TencentCloud/octop-memory)** — 分层记忆与全文检索，让 Agent 的记忆随工作区一同迁移。
 - **[Octop Browser](https://github.com/TencentCloud/octop-browser)** — 基于 CDP 的浏览器自动化，支持持久化配置，用于网页类任务。
 
-Octop 不依赖外部消息队列或中间件，而是通过进程内的 `HarnessProcessor` 统一路由所有入口——Web UI、IM 与定时任务。最终呈现为一个可重启恢复的单进程：启动时整个状态都从控制面数据库重建（默认 `~/.octop/octop.db`，亦可配置 PostgreSQL）。
+Genesis Harness 不依赖外部消息队列或中间件，而是通过进程内的 `HarnessProcessor` 统一路由所有入口——Web UI、IM 与定时任务。最终呈现为一个可重启恢复的单进程：启动时整个状态都从控制面数据库重建（默认 `~/.octop/octop.db`，亦可配置 PostgreSQL）。
 
 ## 🤔 功能特性
 
@@ -139,14 +133,14 @@ Octop 不依赖外部消息队列或中间件，而是通过进程内的 `Harnes
 
 ### ACP（Agent Client Protocol）
 
-Octop 支持两个方向的 ACP 集成：
+Genesis Harness 支持两个方向的 ACP 集成：
 
-1. **入站** — 外部工具使用**你的** Octop Agent
+1. **入站** — 外部工具使用**你的** Genesis Harness Agent
    ```bash
    octop acp --agent main   # 为 Zed、OpenCode 等提供 stdio ACP 服务
    ```
 
-2. **出站** — Octop 委派给外部编程 Agent
+2. **出站** — Genesis Harness 委派给外部编程 Agent
    - 控制台 → **ACP**（`/acp`）：配置 Runner（按用户全局）
    - 为 Agent 启用 **acp_runner** 后，在对话中委派任务
 
@@ -162,19 +156,19 @@ Octop 支持两个方向的 ACP 集成：
 - [x] **资源共享池** — 构建技能 / 子智能体共享池，用户在创建专家时可直接取用，无需从零搭建。
 - [x] **专家共享** — 支持用户将自有专家共享给其他用户使用，沉淀优秀配置、避免重复造轮子。
 - [x] **PC 端客户端** — Windows / macOS / Linux 原生桌面应用已发布，可与 Web 控制台、IM 通道并行使用。
-- [x] **插件市场** — 已上线官网 [octop.cloud](https://octop.cloud)，可在 Octop 内发现、安装与更新第三方插件。
+- [x] **插件市场** — 上游官网 [octop.cloud](https://octop.cloud) 的市场，可在 Genesis Harness 内发现、安装与更新第三方插件。
 
 **进行中**
 - [ ] **AgentTeams** *（Beta）* — 支持协调者自主调度、编排多位专家，协同完成复杂多步骤任务。
 - [ ] **移动端客户端** *（内测中）* — 原生移动端应用，目前处于内部测试阶段。
 - [ ] **Managed Agents** *（Beta）* — 已通过托管专家落地，进入 Beta：平台托管 Agent 生命周期（开通、伸缩与运维），无需自行维护完整自托管栈。
-- [ ] **云边端一体** *（内测中）* — 云端大脑管控本地手脚：本地运行 Octop 作为执行端，由云端统一调度与管控。
+- [ ] **云边端一体** *（内测中）* — 云端大脑管控本地手脚：本地运行 Genesis Harness 作为执行端，由云端统一调度与管控。
 
 **规划中**
 - [ ] **浏览器与终端能力补全** — 增强浏览器技能*录制*（把操作流程录制为可复用技能），并完善终端 AI 助手能力。
 - [ ] **自进化能力** — 将日常对话自动沉淀为技能，让助手随使用不断成长。
 - [ ] **Project** — 以项目为边界组织 Agent、文件与会话，围绕同一目标协作。
-- [ ] **对话式控制面** — 完善 Octop 自身 Skill，让对话即可覆盖当前控制台的完整能力：创建专家、配置通道、管理知识库，并支持开发插件。
+- [ ] **对话式控制面** — 完善 Genesis Harness 自身 Skill，让对话即可覆盖当前控制台的完整能力：创建专家、配置通道、管理知识库，并支持开发插件。
 
 规划会随社区发展动态调整，以上仅供参考。
 
@@ -188,23 +182,30 @@ Octop 支持两个方向的 ACP 集成：
 
 ### 1. 安装
 
-**macOS / Linux** — 一键安装（推荐）：
+Genesis Harness 以源码方式安装——克隆本仓库并运行内置安装脚本。脚本会通过 [uv](https://docs.astral.sh/uv/) 准备 Python 3.12、构建控制台（需要 Node 18+）、将包装入独立的 `~/.octop/venv`，并通过 `~/.octop/bin` 将 `octop` 加入 PATH。
+
+**macOS / Linux**：
 
 ```bash
-curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash
+git clone https://github.com/limingzeGG/genesis-harness.git
+cd genesis-harness
+bash scripts/install.sh --from-source
 ```
 
 **Windows（PowerShell）**：
 
 ```powershell
-irm https://download.octop.cloud/octop/scripts/install.ps1 | iex
+git clone https://github.com/limingzeGG/genesis-harness.git
+cd genesis-harness
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -FromSource -SourceDir .
 ```
 
-**Windows（cmd）** — 下载后运行，或从已克隆的仓库执行：
+**Windows（cmd）**：
 
 ```bat
-curl -fsSL https://download.octop.cloud/octop/scripts/install.bat -o install.bat
-install.bat
+git clone https://github.com/limingzeGG/genesis-harness.git
+cd genesis-harness
+install.bat -FromSource -SourceDir .
 ```
 
 安装完成后，请打开**新终端**，或重新加载 shell 配置：
@@ -215,43 +216,26 @@ source ~/.zshrc   # Zsh
 source ~/.bashrc  # Bash
 ```
 
-安装脚本会将 `octop` 加入 PATH（`~/.octop/bin`）。可选附加组件：
+可选附加组件——下载 Playwright Chromium 用于浏览器自动化（若系统已有 Chrome / Chromium 则会跳过）：
 
 ```bash
-# 下载 Playwright Chromium 用于浏览器自动化（若系统已有 Chrome / Chromium 则会跳过）
-curl -fsSL https://download.octop.cloud/octop/scripts/install.sh | bash -s -- --extras browser
+bash scripts/install.sh --from-source --extras browser
 ```
 
-完整安装选项见 [scripts/README.md](scripts/README.md)（`--version`、`--from-source`、`--mirror` 及 Windows 参数）。
+完整安装选项见 [scripts/README.md](scripts/README.md)（`--extras`、`--from-source`、`--mirror` 及 Windows 参数）。
 
-**桌面客户端**（图形界面，无需终端）— 从 [GitHub Releases](https://github.com/TencentCloud/Octop/releases/latest) 下载对应平台的安装包：
-
-| 平台 | 制品 |
-|------|------|
-| Windows | `Octop-desktop-windows-amd64-<version>.exe`（64 位）/ `Octop-desktop-windows-arm64-<version>.exe`（ARM64）— NSIS 安装程序 |
-| macOS | `Octop-desktop-darwin-arm64-<version>.dmg`（Apple 芯片）/ `Octop-desktop-darwin-amd64-<version>.dmg`（Intel） |
-| Linux | `Octop-desktop-linux-amd64-<version>.tar.gz` / `Octop-desktop-linux-arm64-<version>.tar.gz` |
-| 飞牛 NAS（FnOS） | `Octop-fnos-docker-lite-<version>.fpk`（精简镜像）/ `Octop-fnos-docker-<version>.fpk`（完整版：桌面、OCR、本地向量）/ `Octop-fnos-native-amd64-<version>.fpk`（x86_64，无需 Docker）/ `Octop-fnos-native-arm64-<version>.fpk`（ARM64，无 Docker 时再用）— 通过应用中心安装 |
-
-桌面安装包只带 `browser`。桌面控制、OCR 和本地向量留在 Docker 镜像标签 `:<version>-full`。
-
-桌面客户端说明见 [desktop/README.md](desktop/README.md)，飞牛打包指南见 [fnos/README.md](fnos/README.md)。
-
-**备选 — PyPI**（若你已自行管理 Python 环境）：
+**备选 — uv 源码方式**（若你已自行管理 Python 环境）：
 
 ```bash
-pip install octop
-# 可选本地 ONNX Embedding 模型缓存（设置 → 模型 → 本地）：pip install "octop[local-embedding]"
-# 仅下载目录模型到 ~/.octop/embedding_models；不用于对话，也不接入 Memory。
-# 浏览器自动化依赖已内置 Playwright；Chromium 可通过安装脚本 --extras browser、
-# 控制台，或执行：python -m playwright install chromium
-```
-
-从源码用 uv 开发时：
-
-```bash
+git clone https://github.com/limingzeGG/genesis-harness.git
+cd genesis-harness
 uv sync --extra local-embedding
+uv run octop run
 ```
+
+`uv sync` 保持可编辑安装，之后 `git pull` 即可拉取上游最新提交。
+
+**桌面客户端**（图形界面，无需终端）——桌面端与飞牛安装包由上游项目发布（[Octop Releases](https://github.com/TencentCloud/Octop/releases/latest)），其外壳源码位于本仓库的 [desktop/](desktop/README.md) 与 [fnos/](fnos/README.md)。
 
 ### 2. 初始化
 
@@ -279,11 +263,8 @@ octop service start
 ### Docker（推荐用于生产部署）
 
 ```bash
-# 构建并启动
+# 从本仓库构建并启动
 docker compose -f deploy/docker/docker-compose.yml up -d
-
-# 官方 GHCR 拉取失败时用国内源（不本地构建）
-docker compose -f deploy/docker/docker-compose.cn.yml up -d
 
 # 或手动构建
 bash deploy/docker/docker_build.sh
@@ -297,7 +278,7 @@ docker run -d \
 
 打开 `http://localhost:8088`。`OCTOP_DEFAULT_PASSWORD` 合格时首次启动会创建管理员，并把凭据写入 `/data/.octop/credential.txt`。未设置或密码被策略拒绝时不自动建账号，打开页面走设置向导（向导口令在 `/data/.octop/octop-login.txt`）。可通过 `OCTOP_ADMIN_USERNAME` 覆盖用户名。
 
-共用 PostgreSQL、多副本的 Kubernetes 安装说明在 [deploy/helm/octop/README_CN.md](deploy/helm/octop/README_CN.md)。安装地址是 `oci://ghcr.io/tencentcloud/octop/charts/octop`。
+共用 PostgreSQL、多副本的 Kubernetes 安装说明在 [deploy/helm/octop/README_CN.md](deploy/helm/octop/README_CN.md)。已发布的 Chart（`oci://ghcr.io/tencentcloud/octop/charts/octop`）默认使用上游 Octop 镜像——请将 `image.repository` / `image.tag` 指向你自己的 Genesis Harness 镜像。
 
 > **密码策略：** 至少 8 位，且同时包含字母和数字。
 
@@ -312,10 +293,7 @@ docker run -d \
 
 ### 云端部署
 
-<p>
-  <a href="https://buy.cloud.tencent.com/lighthouse?blueprintType=APP_OS&blueprintOfficialId=lhbp-nxq7695q&regionId=1&zone=ap-guangzhou-6&bundleId=bundle_rs_mc_med2_01&loginSet=AUTO_PASSWORD&goodsNum=0&from=lh-console"><img alt="部署到轻量云" width="194" height="49" src="docs/assets/deploy-on-lighthouse.png" /></a><br>
-  <a href="https://buy.cloud.tencent.com/cvm?tab=custom&step=1&devPayMode=monthly&regionId=1&zoneId=100007&instanceType=SA9.64XLARGE1152&supportConfidentiality=false&platform=TencentOS&imageId=img-n3gxkolf&systemDiskType=CLOUD_HSSD&systemDiskSize=100&systemDiskBackupQuota=0&isBackup=false&backupDiskType=ALL&backupDiskCustomizeValue=&backupQuotaSegment=1&backupQuota=1&wanIp=0&loginSet=BIND_SSH_KEY&tags=null&templateCreateMode=createLt"><img alt="部署到 CVM" width="194" height="49" src="docs/assets/deploy-on-cvm.png" /></a>
-</p>
+上游项目的腾讯云一键部署按钮（轻量云、CVM）部署的是**上游 Octop 镜像**。使用 Genesis Harness 时，请从本仓库构建自己的镜像（见上方 Docker 章节），再部署到任意云主机——构建出的镜像已内置 Genesis Harness 控制台。
 
 ## 📑 目录
 
@@ -347,24 +325,26 @@ docker run -d \
 
 | 方式 | 平台 | 说明 |
 |------|------|------|
-| 远程一键安装 | macOS / Linux | `curl …/octop/install.sh \| bash` |
-| 远程一键安装 | Windows | `irm …/octop/install.ps1 \| iex` 或 `install.bat` |
-| 本地脚本 | macOS / Linux | `bash scripts/install.sh` |
-| 本地脚本 | Windows | `scripts\install.bat` 或 `install.ps1` |
-| PyPI | 全平台 | `pip install octop`（可选 extras 如 `local-embedding`） |
-| Docker | 全平台 | `deploy/docker/docker-compose.yml`；国内镜像 `deploy/docker/docker-compose.cn.yml` |
+| 源码安装 | macOS / Linux | `git clone … && bash scripts/install.sh --from-source` |
+| 源码安装 | Windows | `scripts\install.ps1 -FromSource -SourceDir .` 或 `install.bat -FromSource -SourceDir .` |
+| uv | 全平台 | `uv sync --extra local-embedding`（可编辑安装） |
+| Docker | 全平台 | `deploy/docker/docker-compose.yml`（从本仓库构建） |
 
 所有安装脚本均在 `~/.octop/venv` 创建隔离环境，并通过 `~/.octop/bin/octop` 包装 CLI，不会影响系统 Python。
 
 ### 升级
 
-`octop update` 只替换 wheel / 二进制，你的 `~/.octop/` 数据库、工作区、密钥与 `config.json` 均会保留：
+Genesis Harness 以源码方式安装，升级只需拉取仓库并重跑安装脚本，你的 `~/.octop/` 数据库、工作区、密钥与 `config.json` 均会保留：
 
 ```bash
-octop update          # 获取并安装最新版 Octop，若已注册系统服务则自动重启
+cd genesis-harness
+git pull
+bash scripts/install.sh --from-source
 ```
 
 数据库结构会在下次启动时自动迁移；仅当设置向导提示需要迁移时才运行 `octop init`。跨版本升级前请务必先备份（`octop backup`）。
+
+> `octop update` 拉取的是 PyPI 上的**上游** `octop` 包。除非你打算切回上游，否则不要在源码安装的分支上执行它。
 
 ## ⚙️ 配置
 
@@ -418,7 +398,7 @@ OpenAI 兼容 API、DashScope（千问）、Ollama 等预设 — 在控制台或
 | 命令 | 说明 |
 |------|------|
 | `octop init` | 初始化 `~/.octop/`（数据库、管理员、JWT 密钥） |
-| `octop run` | 前台启动 Octop |
+| `octop run` | 前台启动 Genesis Harness |
 | `octop service start` | 安装并启动系统服务 |
 | `octop service stop` | 停止系统服务 |
 | `octop agent` | 创建、列出、启停 Agent |
@@ -449,7 +429,7 @@ OpenAI 兼容 API、DashScope（千问）、Ollama 等预设 — 在控制台或
 `octop run` 启动后访问 **http://127.0.0.1:8088**。
 
 <p align="center">
-  <img src="docs/assets/readme-chat-zh.png" alt="Octop Web 控制台" width="800" />
+  <img src="docs/assets/readme-chat-zh.png" alt="Genesis Harness Web 控制台" width="800" />
 </p>
 
 - **对话** — 与专家 / 团队实时聊天
@@ -567,7 +547,9 @@ cd dashboard && npx tsc -b
 
 ## 🔗 相关项目
 
-### 官方项目
+Genesis Harness 是 [Octop](https://github.com/TencentCloud/Octop) 的分支——下列项目是它所依赖的上游组件。
+
+### 运行时库
 
 | 项目 | 描述 |
 |------|------|
@@ -575,35 +557,20 @@ cd dashboard && npx tsc -b
 | [Octop Gateway](https://github.com/TencentCloud/octop-gateway) | 多平台 IM 通道桥接 |
 | [Octop Memory](https://github.com/TencentCloud/octop-memory) | 层级召回与全文搜索 |
 | [Octop Browser](https://github.com/TencentCloud/octop-browser) | CDP 浏览器自动化，支持 profile 持久登录 |
-| [Octop Pet](https://github.com/jubaoliang/OctopPet) | Octop 桌面宠物 |
-| [Octop Marketplace](https://github.com/jubaoliang/OctopMarketplace) | Octop 项目市场 |
-| [OctopBot](https://github.com/jubaoliang/OctopBot) | 面向 iOS 和 Android 的移动客户端，可随时与 Octop 交互 |
 
-### 社区项目
+### 上游生态
 
 | 项目 | 描述 |
 |------|------|
+| [Octop Marketplace](https://github.com/jubaoliang/OctopMarketplace) | Octop 项目市场 |
+| [Octop Pet](https://github.com/jubaoliang/OctopPet) | Octop 桌面宠物 |
+| [OctopBot](https://github.com/jubaoliang/OctopBot) | 面向 iOS 和 Android 的移动客户端，可随时与 Octop 交互 |
 | [OctopLink](https://github.com/DingXiaoWu0512/OctopLink) | 社区鸿蒙原生客户端 — ArkTS 应用，支持流式对话、工作区、记忆 |
 
 ## 💬 社区
 
-### 微信
-
-微信搜一搜「腾讯Octop」，或扫码：
-
-<p align="center">
-  <img src="docs/assets/wechat-octop.png" alt="微信搜一搜腾讯Octop" width="480" />
-</p>
-
-### 客户企业微信群
-
-如需加入客户企业微信服务群，请扫码：
-
-<p align="center">
-  <img src="docs/assets/qrcode.png" alt="客户企业微信服务群二维码" width="220" />
-</p>
-
-> 请扫码进入工作群，如有任何疑问或需求，请直接联系群管理员对接处理。
+- **Issue 与讨论** — [github.com/limingzeGG/genesis-harness](https://github.com/limingzeGG/genesis-harness/issues)
+- **上游社区** — 关于共用运行时库（Octop Harness / Gateway / Memory / Browser）的问题请在上游项目 [TencentCloud/Octop](https://github.com/TencentCloud/Octop) 提出
 
 ## 📄 许可证
 
@@ -613,6 +580,6 @@ cd dashboard && npx tsc -b
 
 感谢所有贡献者：
 
-<a href="https://github.com/tencentcloud/octop/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=tencentcloud/octop" />
+<a href="https://github.com/limingzeGG/genesis-harness/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=limingzeGG/genesis-harness" />
 </a>
